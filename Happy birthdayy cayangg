@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayanggg 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* PASSWORD SCREEN */
+#lock {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lock-box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 350px;
+}
+
+.lock-box input {
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+.lock-box button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #ff4081;
+  color: white;
+  font-size: 16px;
+}
+
+/* MAIN CONTENT */
+#content {
+  display: none;
+}
+
+.card {
+  background: white;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.cake {
+  font-size: 70px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.balloon {
+  position: fixed;
+  bottom: -100px;
+  font-size: 35px;
+  animation: fly 6s linear infinite;
+}
+
+@keyframes fly {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+  <div class="lock-box">
+    <h2>💖 Special For You 💖</h2>
+    <p>Masukin password dulu yaa 😘</p>
+    <input type="password" id="pass" placeholder="Password...">
+    <button onclick="unlock()">Buka 💌</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="content">
+
+  <div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday</h1>
+    <h1>Sayanggg 💕</h1>
+    <h2>Nabila Az-zahra</h2>
+    <p>Hari ini kamu genap</p>
+    <h2 id="umur"></h2>
+
+    <audio controls autoplay loop>
+      <source src="my-love-mine-all-mine.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="card">
+    <h2>💌 Pesan Cinta</h2>
+    <p>
+      Makasih yaa udah hadir di hidup aku 💖  
+      Kamu itu rumah, kamu itu tenang,  
+      kamu itu alasan aku senyum tiap hari 😘  
+      Semoga semua lelah kamu terbayar,  
+      dan aku bisa terus ada buat kamu 🤍
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>📸 Kenangan Kita</h2>
+    <div class="gallery">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+      <img src="foto3.jpg">
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ====== PASSWORD ======
+const PASSWORD = "nabila"; // GANTI PASSWORD DI SINI
+
+function unlock() {
+  if (document.getElementById("pass").value === PASSWORD) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    document.documentElement.requestFullscreen?.();
+  } else {
+    alert("Password salah 😝");
+  }
+}
+
+// ====== HITUNG UMUR ======
+const birthDate = new Date("2004-05-12"); // 🔥 GANTI TANGGAL LAHIR
+const today = new Date();
+let age = today.getFullYear() - birthDate.getFullYear();
+if (
+  today.getMonth() < birthDate.getMonth() ||
+  (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())
+) {
+  age--;
+}
+document.getElementById("umur").innerText = age + " Tahun 🎉";
+
+// ====== BALLOONS ======
+const emojis = ["🎈","🎉","💖","🎁"];
+for (let i=0;i<20;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  b.style.left=Math.random()*100+"vw";
+  b.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
